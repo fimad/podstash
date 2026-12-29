@@ -45,11 +45,11 @@ export interface Channel {
 
 export function toXml(channel: Channel): string {
   const xmlOptions = {
-    attrValueProcessor: (a: string) => he.encode(a, {useNamedReferences: true}),
+    attrValueProcessor: (a: string) => he.encode(a),
     cdataTagName: "__cdata",
     format: true,
     ignoreAttributes: false,
-    tagValueProcessor: (a: string) => he.encode(a, {useNamedReferences: true}),
+    tagValueProcessor: (a: string) => he.encode(a),
   };
   const parser = new xml.j2xParser(xmlOptions);
   const feed = {
